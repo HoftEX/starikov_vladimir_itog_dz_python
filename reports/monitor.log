@@ -1,0 +1,15 @@
+2026-12-16 22:15:03,780 INFO Запуск: mock=True, логи=/home/hoft/Projects/INVESTIK/threat-monitor-hw/logs/suricata/eve.json
+2026-12-16 22:15:03,784 INFO Событий Suricata: 16, IP для VT: 6, продуктов для Vulners: 2
+2026-12-16 22:15:03,794 WARNING [BLOCK] Имитация блокировки IP 203.0.113.66 (risk=97.25)
+2026-12-16 22:15:03,794 WARNING [ESCALATE] Критическая уязвимость CVE-2017-5638 у Apache Struts
+2026-12-16 22:15:03,794 WARNING [ESCALATE] Критическая уязвимость CVE-2018-11776 у Apache Struts
+2026-12-16 22:15:03,794 WARNING [ALERT] Высокий риск T-004: OpenSSL
+2026-12-16 22:15:03,794 INFO [MONITOR] Средний риск T-005: 203.0.113.99
+2026-12-16 22:15:03,794 INFO [MONITOR] Средний риск T-006: 198.51.100.10
+2026-12-16 22:15:03,794 INFO [MONITOR] Средний риск T-007: 203.0.113.88
+2026-12-16 22:15:03,794 INFO [MONITOR] Средний риск T-008: 203.0.113.77
+2026-12-16 22:15:03,794 INFO [INFO] Низкий риск T-009: 198.51.100.20
+2026-12-16 22:15:04,224 INFO Графики сохранены: /home/hoft/Projects/INVESTIK/threat-monitor-hw/reports/risk_levels.png, /home/hoft/Projects/INVESTIK/threat-monitor-hw/reports/top_threats.png
+2026-12-16 22:15:04,224 INFO JSON-отчёт сохранён: /home/hoft/Projects/INVESTIK/threat-monitor-hw/reports/report.json
+2026-12-16 22:15:04,226 INFO CSV-отчёт сохранён: /home/hoft/Projects/INVESTIK/threat-monitor-hw/reports/report.csv
+2026-12-16 22:15:04,227 INFO Готово: угроз=9, уровни={'критический': 3, 'высокий': 1, 'средний': 4, 'низкий': 1}

@@ -1,0 +1,10 @@
+﻿threat_id,type,indicator,title,risk_score,risk_level,response,cve,cvss,sources,vt_malicious,vt_suspicious,frequency,severity
+T-001,ip,203.0.113.66,Подозрительная активность IP 203.0.113.66,97.25,критический,Имитация блокировки IP + уведомление,,,Suricata;VirusTotal,45,5,6,1
+T-002,vulnerability,Apache Struts,CVE-2017-5638: Apache Struts 2 OGNL RCE,82.0,критический,Критическая эскалация + уведомление,CVE-2017-5638,10.0,Suricata;Vulners,,,2,
+T-003,vulnerability,Apache Struts,CVE-2018-11776: Apache Struts 2 namespace OGNL RCE,80.6,критический,Критическая эскалация + уведомление,CVE-2018-11776,9.8,Suricata;Vulners,,,2,
+T-004,vulnerability,OpenSSL,CVE-2022-0778: OpenSSL infinite loop in BN_mod_sqrt,74.6,высокий,Уведомление,CVE-2022-0778,9.8,Suricata;Vulners,,,1,
+T-005,ip,203.0.113.99,Подозрительная активность IP 203.0.113.99,34.75,средний,Запись в журнал и мониторинг,,,Suricata;VirusTotal,10,5,2,2
+T-006,ip,198.51.100.10,Подозрительная активность IP 198.51.100.10,33.0,средний,Запись в журнал и мониторинг,,,Suricata;VirusTotal,0,0,3,1
+T-007,ip,203.0.113.88,Подозрительная активность IP 203.0.113.88,29.75,средний,Запись в журнал и мониторинг,,,Suricata;VirusTotal,0,5,3,2
+T-008,ip,203.0.113.77,Подозрительная активность IP 203.0.113.77,28.0,средний,Запись в журнал и мониторинг,,,Suricata;VirusTotal,15,10,1,
+T-009,ip,198.51.100.20,Подозрительная активность IP 198.51.100.20,6.0,низкий,Наблюдение,,,Suricata;VirusTotal,0,0,1,
