@@ -1,0 +1,26 @@
+{
+  "log_file": "logs/suricata/eve.json",
+  "output_dir": "reports",
+  "report_json": "report.json",
+  "report_csv": "report.csv",
+  "chart_risk": "risk_levels.png",
+  "chart_top": "top_threats.png",
+  "log_name": "monitor.log",
+  "timeout": 5,
+  "cvss_threshold": 7.0,
+  "thresholds": {"medium": 25, "high": 50, "critical": 75},
+  "weights": {
+    "ip_vt": 0.55,
+    "ip_frequency": 0.30,
+    "ip_severity": 0.15,
+    "vuln_cvss": 0.70,
+    "vuln_frequency": 0.30
+  },
+  "api": {
+    "vt_url": "https://www.virustotal.com/api/v3/ip_addresses/{indicator}",
+    "vulners_url": "https://vulners.com/api/v3/search/lucene/",
+    "mock_vt_url": "http://127.0.0.1:8765/api/v3/ip_addresses/{indicator}",
+    "mock_vulners_url": "http://127.0.0.1:8765/api/v3/search/lucene/"
+  },
+  "mock": false
+}
