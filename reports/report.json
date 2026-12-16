@@ -1,0 +1,398 @@
+{
+  "generated_at": "2026-12-16T22:15:03",
+  "mock_mode": true,
+  "config": {
+    "logs": "logs/suricata/eve.json",
+    "thresholds": {
+      "medium": 25,
+      "high": 50,
+      "critical": 75
+    },
+    "weights": {
+      "ip_vt": 0.55,
+      "ip_frequency": 0.3,
+      "ip_severity": 0.15,
+      "vuln_cvss": 0.7,
+      "vuln_frequency": 0.3
+    },
+    "cvss_threshold": 7.0,
+    "mock": true
+  },
+  "sources": {
+    "suricata": {
+      "file": "logs/suricata/eve.json",
+      "events": 16,
+      "errors": 0
+    },
+    "virustotal": {
+      "checked_ips": 6,
+      "available_ips": 6
+    },
+    "vulners": {
+      "checked_products": 2,
+      "available_products": 2
+    }
+  },
+  "risk_formula": {
+    "ip": "0.55*min((malicious+0.5*suspicious)/50,1)*100 + 0.30*min(frequency/5,1)*100 + 0.15*severity_score",
+    "vulnerability": "0.70*min(cvss/10,1)*100 + 0.30*min(product_alerts/5,1)*100",
+    "severity_score": {
+      "1": 100,
+      "2": 60,
+      "3": 30
+    },
+    "levels": {
+      "medium": 25,
+      "high": 50,
+      "critical": 75
+    }
+  },
+  "summary": {
+    "threats": 9,
+    "risk_levels": {
+      "критический": 3,
+      "высокий": 1,
+      "средний": 4,
+      "низкий": 1
+    },
+    "errors": 0
+  },
+  "threats": [
+    {
+      "type": "ip",
+      "indicator": "203.0.113.66",
+      "title": "Подозрительная активность IP 203.0.113.66",
+      "risk_score": 97.25,
+      "risk_level": "критический",
+      "factors": {
+        "vt_malicious": 45,
+        "vt_suspicious": 5,
+        "vt_component": 95.0,
+        "frequency": 6,
+        "frequency_component": 100.0,
+        "severity": 1,
+        "severity_component": 100
+      },
+      "sources": [
+        "Suricata",
+        "VirusTotal"
+      ],
+      "response": "Имитация блокировки IP + уведомление",
+      "details": {
+        "virustotal": {
+          "malicious": 45,
+          "suspicious": 5,
+          "harmless": 0,
+          "undetected": 10,
+          "reputation": -50,
+          "country": "RU",
+          "as_owner": "Example Hosting"
+        },
+        "frequency": 6,
+        "max_severity": 1
+      },
+      "threat_id": "T-001"
+    },
+    {
+      "type": "vulnerability",
+      "indicator": "Apache Struts",
+      "title": "CVE-2017-5638: Apache Struts 2 OGNL RCE",
+      "cve": "CVE-2017-5638",
+      "cvss": 10.0,
+      "risk_score": 82.0,
+      "risk_level": "критический",
+      "factors": {
+        "cvss": 10.0,
+        "cvss_component": 100.0,
+        "frequency": 2,
+        "frequency_component": 40.0
+      },
+      "sources": [
+        "Suricata",
+        "Vulners"
+      ],
+      "response": "Критическая эскалация + уведомление",
+      "details": {
+        "product": "Apache Struts",
+        "alert_frequency": 2,
+        "cvss": 10.0
+      },
+      "threat_id": "T-002"
+    },
+    {
+      "type": "vulnerability",
+      "indicator": "Apache Struts",
+      "title": "CVE-2018-11776: Apache Struts 2 namespace OGNL RCE",
+      "cve": "CVE-2018-11776",
+      "cvss": 9.8,
+      "risk_score": 80.6,
+      "risk_level": "критический",
+      "factors": {
+        "cvss": 9.8,
+        "cvss_component": 98.0,
+        "frequency": 2,
+        "frequency_component": 40.0
+      },
+      "sources": [
+        "Suricata",
+        "Vulners"
+      ],
+      "response": "Критическая эскалация + уведомление",
+      "details": {
+        "product": "Apache Struts",
+        "alert_frequency": 2,
+        "cvss": 9.8
+      },
+      "threat_id": "T-003"
+    },
+    {
+      "type": "vulnerability",
+      "indicator": "OpenSSL",
+      "title": "CVE-2022-0778: OpenSSL infinite loop in BN_mod_sqrt",
+      "cve": "CVE-2022-0778",
+      "cvss": 9.8,
+      "risk_score": 74.6,
+      "risk_level": "высокий",
+      "factors": {
+        "cvss": 9.8,
+        "cvss_component": 98.0,
+        "frequency": 1,
+        "frequency_component": 20.0
+      },
+      "sources": [
+        "Suricata",
+        "Vulners"
+      ],
+      "response": "Уведомление",
+      "details": {
+        "product": "OpenSSL",
+        "alert_frequency": 1,
+        "cvss": 9.8
+      },
+      "threat_id": "T-004"
+    },
+    {
+      "type": "ip",
+      "indicator": "203.0.113.99",
+      "title": "Подозрительная активность IP 203.0.113.99",
+      "risk_score": 34.75,
+      "risk_level": "средний",
+      "factors": {
+        "vt_malicious": 10,
+        "vt_suspicious": 5,
+        "vt_component": 25.0,
+        "frequency": 2,
+        "frequency_component": 40.0,
+        "severity": 2,
+        "severity_component": 60
+      },
+      "sources": [
+        "Suricata",
+        "VirusTotal"
+      ],
+      "response": "Запись в журнал и мониторинг",
+      "details": {
+        "virustotal": {
+          "malicious": 10,
+          "suspicious": 5,
+          "harmless": 0,
+          "undetected": 45,
+          "reputation": -20,
+          "country": "US",
+          "as_owner": "Example VPS"
+        },
+        "frequency": 2,
+        "max_severity": 2
+      },
+      "threat_id": "T-005"
+    },
+    {
+      "type": "ip",
+      "indicator": "198.51.100.10",
+      "title": "Подозрительная активность IP 198.51.100.10",
+      "risk_score": 33.0,
+      "risk_level": "средний",
+      "factors": {
+        "vt_malicious": 0,
+        "vt_suspicious": 0,
+        "vt_component": 0.0,
+        "frequency": 3,
+        "frequency_component": 60.0,
+        "severity": 1,
+        "severity_component": 100
+      },
+      "sources": [
+        "Suricata",
+        "VirusTotal"
+      ],
+      "response": "Запись в журнал и мониторинг",
+      "details": {
+        "virustotal": {
+          "malicious": 0,
+          "suspicious": 0,
+          "harmless": 68,
+          "undetected": 0,
+          "reputation": 0,
+          "country": "US",
+          "as_owner": "Example Corp"
+        },
+        "frequency": 3,
+        "max_severity": 1
+      },
+      "threat_id": "T-006"
+    },
+    {
+      "type": "ip",
+      "indicator": "203.0.113.88",
+      "title": "Подозрительная активность IP 203.0.113.88",
+      "risk_score": 29.75,
+      "risk_level": "средний",
+      "factors": {
+        "vt_malicious": 0,
+        "vt_suspicious": 5,
+        "vt_component": 5.0,
+        "frequency": 3,
+        "frequency_component": 60.0,
+        "severity": 2,
+        "severity_component": 60
+      },
+      "sources": [
+        "Suricata",
+        "VirusTotal"
+      ],
+      "response": "Запись в журнал и мониторинг",
+      "details": {
+        "virustotal": {
+          "malicious": 0,
+          "suspicious": 5,
+          "harmless": 0,
+          "undetected": 55,
+          "reputation": -5,
+          "country": "DE",
+          "as_owner": "Example Cloud"
+        },
+        "frequency": 3,
+        "max_severity": 2
+      },
+      "threat_id": "T-007"
+    },
+    {
+      "type": "ip",
+      "indicator": "203.0.113.77",
+      "title": "Подозрительная активность IP 203.0.113.77",
+      "risk_score": 28.0,
+      "risk_level": "средний",
+      "factors": {
+        "vt_malicious": 15,
+        "vt_suspicious": 10,
+        "vt_component": 40.0,
+        "frequency": 1,
+        "frequency_component": 20.0,
+        "severity": null,
+        "severity_component": 0
+      },
+      "sources": [
+        "Suricata",
+        "VirusTotal"
+      ],
+      "response": "Запись в журнал и мониторинг",
+      "details": {
+        "virustotal": {
+          "malicious": 15,
+          "suspicious": 10,
+          "harmless": 0,
+          "undetected": 35,
+          "reputation": -15,
+          "country": "NL",
+          "as_owner": "Example VPS"
+        },
+        "frequency": 1,
+        "max_severity": null
+      },
+      "threat_id": "T-008"
+    },
+    {
+      "type": "ip",
+      "indicator": "198.51.100.20",
+      "title": "Подозрительная активность IP 198.51.100.20",
+      "risk_score": 6.0,
+      "risk_level": "низкий",
+      "factors": {
+        "vt_malicious": 0,
+        "vt_suspicious": 0,
+        "vt_component": 0.0,
+        "frequency": 1,
+        "frequency_component": 20.0,
+        "severity": null,
+        "severity_component": 0
+      },
+      "sources": [
+        "Suricata",
+        "VirusTotal"
+      ],
+      "response": "Наблюдение",
+      "details": {
+        "virustotal": {
+          "malicious": 0,
+          "suspicious": 0,
+          "harmless": 68,
+          "undetected": 0,
+          "reputation": 0,
+          "country": "US",
+          "as_owner": "Example ISP"
+        },
+        "frequency": 1,
+        "max_severity": null
+      },
+      "threat_id": "T-009"
+    }
+  ],
+  "responses": [
+    {
+      "threat_id": "T-001",
+      "level": "критический",
+      "action": "[BLOCK] Имитация блокировки IP 203.0.113.66 (risk=97.25)"
+    },
+    {
+      "threat_id": "T-002",
+      "level": "критический",
+      "action": "[ESCALATE] Критическая уязвимость CVE-2017-5638 у Apache Struts"
+    },
+    {
+      "threat_id": "T-003",
+      "level": "критический",
+      "action": "[ESCALATE] Критическая уязвимость CVE-2018-11776 у Apache Struts"
+    },
+    {
+      "threat_id": "T-004",
+      "level": "высокий",
+      "action": "[ALERT] Высокий риск T-004: OpenSSL"
+    },
+    {
+      "threat_id": "T-005",
+      "level": "средний",
+      "action": "[MONITOR] Средний риск T-005: 203.0.113.99"
+    },
+    {
+      "threat_id": "T-006",
+      "level": "средний",
+      "action": "[MONITOR] Средний риск T-006: 198.51.100.10"
+    },
+    {
+      "threat_id": "T-007",
+      "level": "средний",
+      "action": "[MONITOR] Средний риск T-007: 203.0.113.88"
+    },
+    {
+      "threat_id": "T-008",
+      "level": "средний",
+      "action": "[MONITOR] Средний риск T-008: 203.0.113.77"
+    },
+    {
+      "threat_id": "T-009",
+      "level": "низкий",
+      "action": "[INFO] Низкий риск T-009: 198.51.100.20"
+    }
+  ],
+  "errors": []
+}
